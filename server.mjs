@@ -116,8 +116,8 @@ const server = createServer(async (req, res) => {
     }
     if (req.method === "GET" && url.pathname === "/api/search") {
       const query = url.searchParams.get("q") ?? "";
-      const results = searchProducts(query);
-      return sendJson(res, 200, { query, results });
+      const { results, facets } = searchProducts(query);
+      return sendJson(res, 200, { query, results, facets });
     }
     if (req.method === "GET" && url.pathname === "/api/cart") {
       return sendJson(res, 200, { cart: serializeCart() });
