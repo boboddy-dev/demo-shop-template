@@ -3,9 +3,13 @@ import { readFile } from "node:fs/promises";
 import { extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { searchProducts } from "./lib/search-index.mjs";
+
 const PORT = process.env.PORT ?? 4173;
 const PUBLIC_DIR = join(fileURLToPath(new URL(".", import.meta.url)), "public");
 
+// The six items on the home page. The full searchable catalog lives in
+// lib/catalog.mjs and is only reachable through /api/search.
 const PRODUCTS = [
   { id: "mug-classic", name: "Classic Mug", price: 1400, emoji: "☕" },
   { id: "tee-logo", name: "Logo Tee", price: 2500, emoji: "👕" },
@@ -109,6 +113,11 @@ const server = createServer(async (req, res) => {
   try {
     if (req.method === "GET" && url.pathname === "/api/products") {
       return sendJson(res, 200, { products: PRODUCTS });
+    }
+    if (req.method === "GET" && url.pathname === "/api/search") {
+      const query = url.searchParams.get("q") ?? "";
+      const results = searchProducts(query);
+      return sendJson(res, 200, { query, results });
     }
     if (req.method === "GET" && url.pathname === "/api/cart") {
       return sendJson(res, 200, { cart: serializeCart() });
