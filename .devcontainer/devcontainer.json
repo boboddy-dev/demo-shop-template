@@ -1,0 +1,5 @@
+{
+  "name": "acme-shop",
+  "build": { "dockerfile": "Dockerfile" },
+  "postCreateCommand": "npm install"
+}
