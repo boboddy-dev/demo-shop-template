@@ -87,7 +87,14 @@ const server = createServer(async (req, res) => {
     }
     if (req.method === "GET" && url.pathname === "/api/search") {
       const query = url.searchParams.get("q") ?? "";
-      const { results, facets } = searchProducts(query);
+      const readPrice = (name) => {
+        const raw = url.searchParams.get(name);
+        return raw === null || raw === "" ? null : Number(raw);
+      };
+      const { results, facets } = searchProducts(query, {
+        minPrice: readPrice("minPrice"),
+        maxPrice: readPrice("maxPrice"),
+      });
       return sendJson(res, 200, { query, results, facets });
     }
     if (req.method === "GET" && url.pathname === "/api/cart") {
