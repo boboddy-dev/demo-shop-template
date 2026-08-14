@@ -1,8 +1,8 @@
 import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
-import { extname, join } from "node:path";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { readJsonBody, sendJson, serveStatic } from "./lib/http.mjs";
 import { searchProducts } from "./lib/search-index.mjs";
 
 const PORT = process.env.PORT ?? 4173;
@@ -77,36 +77,7 @@ function applyCoupon(code) {
   return { status: 200, body: { cart: serializeCart() } };
 }
 
-async function readJsonBody(req) {
-  const chunks = [];
-  for await (const chunk of req) chunks.push(chunk);
-  const raw = Buffer.concat(chunks).toString("utf8");
-  return raw ? JSON.parse(raw) : {};
-}
 
-const MIME = {
-  ".html": "text/html; charset=utf-8",
-  ".css": "text/css; charset=utf-8",
-  ".js": "text/javascript; charset=utf-8",
-  ".svg": "image/svg+xml",
-};
-
-async function serveStatic(res, urlPath) {
-  const file = urlPath === "/" ? "/index.html" : urlPath;
-  try {
-    const content = await readFile(join(PUBLIC_DIR, file));
-    res.writeHead(200, { "content-type": MIME[extname(file)] ?? "application/octet-stream" });
-    res.end(content);
-  } catch {
-    res.writeHead(404, { "content-type": "text/plain" });
-    res.end("Not found");
-  }
-}
-
-function sendJson(res, status, body) {
-  res.writeHead(status, { "content-type": "application/json" });
-  res.end(JSON.stringify(body));
-}
 
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, `http://localhost:${PORT}`);
@@ -141,7 +112,7 @@ const server = createServer(async (req, res) => {
       return sendJson(res, result.status, result.body);
     }
     if (req.method === "GET") {
-      return serveStatic(res, url.pathname);
+      return serveStatic(res, PUBLIC_DIR, url.pathname);
     }
     sendJson(res, 405, { error: "Method not allowed" });
   } catch (error) {
