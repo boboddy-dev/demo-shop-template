@@ -1,0 +1,28 @@
+# Boboddy scaffolds and manages this directory, but your pipeline and step
+# definitions are source code: commit and review them like any other file.
+# Only generated or vendored artifacts are ignored below.
+
+# Installed dependencies.
+node_modules/
+
+# Lockfiles. Unusually for a JS project these are NOT committed. This directory
+# is a tool-managed harness rather than a deployed artifact — nothing ships from
+# here, and `boboddy pipelines push` uploads definitions, not builds. More
+# importantly, push picks its runtime from whichever lockfile it finds here, so
+# a committed lockfile would force every teammate onto one package manager. Each
+# developer installs with the tool they have.
+/bun.lock
+/bun.lockb
+/package-lock.json
+/pnpm-lock.yaml
+/yarn.lock
+/deno.lock
+
+# Regenerated from a template on every `boboddy pipelines push`.
+/push.ts
+
+# Written by the post-push run-offer gate (#146) when its dry run of the
+# pushed pipeline's first step fails; read once (and deleted) by the next
+# `boboddy pipelines design` session's orientation, so it is never meant to be
+# committed or reviewed.
+/.run-offer-gate-failure.json

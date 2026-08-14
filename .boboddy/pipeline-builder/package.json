@@ -1,0 +1,18 @@
+{
+  "name": "pipeline-builder",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "seed": "tsx scripts/seed-work-item.ts"
+  },
+  "dependencies": {
+    "@boboddy/sdk": "file:/Users/connor/Fiddle/voc-viewer.feat-streamline-docs/packages/sdks/js/.artifacts/boboddy-sdk-local-1786385472079.tgz",
+    "zod": "^4.4.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}
