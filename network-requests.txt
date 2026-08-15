@@ -1,0 +1,7 @@
+[GET] http://localhost:4173/api/cart => [200] OK
+[GET] http://localhost:4173/api/cart => [200] OK
+[GET] http://localhost:4173/api/products => [200] OK
+[POST] http://localhost:4173/api/cart/add => [200] OK
+[GET] http://localhost:4173/api/cart => [200] OK
+[POST] http://localhost:4173/api/coupon => [200] OK
+[POST] http://localhost:4173/api/coupon => [500] Internal Server Error

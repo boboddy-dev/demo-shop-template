@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout — Acme Shop</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">Acme Shop</a>
+    <a class="cart-link" href="/checkout.html">Cart <span id="cart-count" class="cart-count">0</span></a>
+  </header>
+
+  <main class="container checkout">
+    <h1>Checkout</h1>
+    <div id="error-banner" class="error-banner" hidden></div>
+    <div id="cart-lines" class="cart-lines"></div>
+
+    <section class="coupon">
+      <label for="coupon-input">Coupon code</label>
+      <div class="coupon-row">
+        <input id="coupon-input" placeholder="e.g. SAVE10" autocomplete="off" />
+        <button id="coupon-apply" class="btn">Apply</button>
+      </div>
+      <p id="coupon-status" class="coupon-status"></p>
+    </section>
+
+    <section class="totals">
+      <div class="totals-row"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+      <div class="totals-row discount"><span>Discount</span><span id="discount">−$0.00</span></div>
+      <div class="totals-row grand"><span>Total</span><span id="total">$0.00</span></div>
+      <button class="btn btn-primary btn-block">Place order</button>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+  <script>renderCheckoutPage();</script>
+</body>
+</html>
